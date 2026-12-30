@@ -45,6 +45,8 @@ with tempfile.TemporaryDirectory(prefix='library-manager-menu-') as directory:
     run('6\nB-999-999-999', ['Title removed successfully.'])
     if catalog.read_text().splitlines() != original.decode().splitlines():
         raise AssertionError('Add/remove did not preserve the original catalog records.')
+    records = [original.decode().splitlines()[i:i + 7] for i in range(0, len(original.decode().splitlines()), 7)]
+    catalog.write_text('\n'.join(field for record in reversed(records) for field in record) + '\n')
     run('7', ['Data Science', 'IEEE Transactions on Computers'])
     saved = catalog.read_text().splitlines()
     years = [int(saved[i]) for i in range(3, len(saved), 7)]
