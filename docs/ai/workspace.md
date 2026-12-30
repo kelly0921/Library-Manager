@@ -18,3 +18,7 @@ Install a JDK and Python 3. Run python scripts/agent-check.py (py on Windows). I
 ## Validation
 
 Passed on Linux with OpenJDK 21.0.13.1: seven source files compiled, catalog view and exit succeeded, and tracked titles.txt remained byte-identical. The host lacked a javac launcher but its jdk.compiler module worked; the script supports both forms. Windows and all menu paths are not claimed tested.
+
+## Platform follow-up
+
+`python scripts/menu-check.py` adds ten disposable console sessions covering searches, invalid input, book add/restart/remove, sort and restoration. It passed on Linux with the original catalog and all Java sources unchanged. A read-only Windows/Linux hosted matrix is included; its actual receipt is required before claiming Windows acceptance. See [the plan](platform-validation-2026-12-29.md). Historical year limits and untested periodical-add behavior remain unchanged.
